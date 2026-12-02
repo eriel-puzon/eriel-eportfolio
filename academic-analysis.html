@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Academic Analysis | Eriel Puzon ePortfolio</title>
+<meta name="description" content="Eriel Puzon, BCom Co-op student at MacEwan University. Co-op ePortfolio." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+</head>
+<body class="inner">
+<a class="skip" href="#content">Skip to content</a>
+
+<div class="navbar solid always">
+  <div class="nav-in">
+    <a class="site-title" href="index.html">Eriel Puzon</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span class="sr">Menu</span></button>
+    <nav id="site-nav" aria-label="Pages"><ul><li><a href="index.html">Introduction</a></li><li><a href="personal-development.html">Personal Development</a></li><li><a href="workplace-insight.html">Workplace Insight</a></li><li><a href="career-development.html">Career Development</a></li><li><a href="academic-analysis.html" aria-current="page">Academic Analysis</a></li><li><a href="conclusion.html">Conclusion</a></li></ul></nav>
+  </div>
+</div>
+<header class="banner" style="--banner:url('images/banner-aa.jpg');--pos:60%">
+  <div class="title-box"><h1>Academic Analysis</h1></div>
+</header>
+<main id="content">
+<div class="wrap read-layout no-toc">
+  
+  <article class="reading">
+    
+    <p>Throughout my co-op placements, I have gained a greater appreciation for my studies in Management and Business Intelligence. Learning how to analyze and visualize data using Excel and Power BI was particularly helpful in my role at BMO, where I analyzed deployment incidents, identified recurring trends, and presented recommendations to leadership. This experience taught me that business intelligence is not simply about creating dashboards, but about interpreting data and providing meaningful insights that support business decisions.</p>
+<p>Another skill I want to bring back into the classroom is root cause analysis. Through my experience with incident management and the challenges documented in my COOP 395 Work Term Journal, I learned how to properly assess problems, question assumptions, and identify underlying causes rather than immediately jumping to solutions. Moving forward, I want to apply this approach to case studies and group projects to develop more thoughtful and evidence-based recommendations.</p>
+<p>My co-op experience has also reinforced my decision to study Management and Business Intelligence while strengthening my interest in project management, artificial intelligence, and process improvement. I want to be more intentional when selecting my remaining courses by considering how they align with my career aspirations and address gaps in my knowledge.</p>
+<p>I look forward to returning to university with a different mindset. Rather than simply applying classroom knowledge to the workplace, I can now bring my professional experiences and problem-solving approaches back into the classroom. I believe this will make me a more analytical, disciplined, and intentional student.</p>
+  </article>
+</div>
+<div class="wrap"><nav class="pager" aria-label="More pages"><a class="pg prev" href="career-development.html"><span class="pg-arrow" aria-hidden="true">&lsaquo;</span><span><small>Previous</small>Career Development</span></a><a class="pg next" href="conclusion.html"><span class="pg-arrow" aria-hidden="true">&rsaquo;</span><span><small>Next</small>Conclusion</span></a></nav></div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div><p class="foot-name">Eriel Puzon</p><p>BCom Co-op &middot; MacEwan University</p></div>
+    <div class="foot-links"><a href="https://www.linkedin.com/in/eriel-puzon/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:erpuzon73@gmail.com">erpuzon73@gmail.com</a><a class="credit-link" href="ai-disclosure.html">AI disclosure</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // nav: solid once the banner scrolls away
+  var bar = document.querySelector('.navbar'), banner = document.querySelector('.banner');
+  function onScroll(){
+    var solid = window.scrollY > banner.offsetHeight - 70;
+    if (!bar.classList.contains('always')) bar.classList.toggle('solid', solid);
+    var p = document.querySelector('.progress');
+    if (p) {
+      var a = document.querySelector('.reading'), r = a.getBoundingClientRect();
+      var total = a.offsetHeight - window.innerHeight * 0.6;
+      p.style.transform = 'scaleX(' + Math.min(1, Math.max(0, -r.top / total)) + ')';
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  // mobile menu
+  var mb = document.querySelector('.menu-btn'), nav = document.getElementById('site-nav');
+  mb.addEventListener('click', function(){ var o = bar.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+  // on-this-page highlighting
+  var toc = [].slice.call(document.querySelectorAll('.toc a'));
+  if (toc.length && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) toc.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id); }); });
+    }, {rootMargin:'-20% 0px -70% 0px'});
+    toc.forEach(function(a){ var t = document.querySelector(a.getAttribute('href')); if (t) io.observe(t); });
+  }
+  // photo strip: arrows, progress track, edge fades, drag to scroll
+  var s = document.querySelector('.strip');
+  if (s) {
+    var wrap = s.parentNode, thumb = document.querySelector('.strip-thumb'), track = document.querySelector('.strip-track');
+    var prev = document.querySelector('.strip-prev'), next = document.querySelector('.strip-next');
+    var step = function(d){ s.scrollBy({left: d * s.clientWidth * 0.8, behavior: reduce ? 'auto' : 'smooth'}); };
+    prev.addEventListener('click', function(){ step(-1); });
+    next.addEventListener('click', function(){ step(1); });
+    function sync(){
+      var max = s.scrollWidth - s.clientWidth, x = s.scrollLeft;
+      var w = Math.max(0.12, s.clientWidth / s.scrollWidth);
+      thumb.style.width = (w * 100) + '%';
+      thumb.style.transform = 'translateX(' + (max > 0 ? (x / max) * ((1 - w) / w) * 100 : 0) + '%)';
+      var atStart = x <= 2, atEnd = x >= max - 2;
+      wrap.classList.toggle('at-start', atStart); wrap.classList.toggle('at-end', atEnd);
+      prev.disabled = atStart; next.disabled = atEnd;
+      track.hidden = max <= 0;
+    }
+    s.addEventListener('scroll', sync, {passive: true}); window.addEventListener('resize', sync); sync();
+    track.addEventListener('click', function(e){
+      var r = track.getBoundingClientRect();
+      s.scrollTo({left: (e.clientX - r.left) / r.width * (s.scrollWidth - s.clientWidth), behavior: reduce ? 'auto' : 'smooth'});
+    });
+    var down = false, moved = false, sx = 0, sl = 0;
+    s.addEventListener('pointerdown', function(e){ if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = s.scrollLeft; });
+    window.addEventListener('pointermove', function(e){
+      if (!down) return; var dx = e.clientX - sx;
+      if (Math.abs(dx) > 5) { moved = true; s.classList.add('dragging'); }
+      if (moved) s.scrollLeft = sl - dx;
+    });
+    window.addEventListener('pointerup', function(){ down = false; setTimeout(function(){ s.classList.remove('dragging'); }, 0); });
+    s.addEventListener('click', function(e){ if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  }
+  // lightbox
+  var d = document.getElementById('viewer');
+  if (d && d.showModal) {
+    var items = [].slice.call(document.querySelectorAll('[data-view]')), cur = 0;
+    var img = d.querySelector('img'), cap = d.querySelector('figcaption'), count = d.querySelector('.count');
+    function show(i){
+      cur = (i + items.length) % items.length; var it = items[cur];
+      img.src = it.dataset.view; img.alt = it.dataset.alt || '';
+      cap.innerHTML = it.dataset.caption || ''; count.textContent = (cur + 1) + ' / ' + items.length;
+    }
+    items.forEach(function(it, i){ it.addEventListener('click', function(e){ e.preventDefault(); show(i); d.showModal(); }); });
+    d.querySelector('.v-prev').addEventListener('click', function(){ show(cur - 1); });
+    d.querySelector('.v-next').addEventListener('click', function(){ show(cur + 1); });
+    d.querySelector('.v-close').addEventListener('click', function(){ d.close(); });
+    d.addEventListener('click', function(e){ if (e.target === d) d.close(); });
+    d.addEventListener('keydown', function(e){ if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+  }
+})();
+</script>
+</body>
+</html>
